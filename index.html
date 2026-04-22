@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jorge Luis López Sánchez | Mecánico</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* NAVBAR PC */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.navbar h1{
+    font-size:24px;
+    color:#00d4ff;
+}
+
+.nav-links{
+    display:flex;
+    gap:20px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#00d4ff;
+}
+
+/* BOTON MENU MOBILE */
+.menu-btn{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* SIDEBAR MOBILE */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-250px;
+    width:250px;
+    height:100%;
+    background:#111;
+    padding-top:60px;
+    transition:0.4s;
+    z-index:2000;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    padding:15px 25px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:#00d4ff;
+}
+
+.sidebar.active{
+    left:0;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:50px 20px;
+    animation:fadeIn 1.5s ease;
+}
+
+.hero img{
+    width:250px;
+    border-radius:20px;
+    margin-top:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+    transition:transform 0.4s;
+}
+
+.hero img:hover{
+    transform:scale(1.05);
+}
+
+/* GRID */
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    padding:40px;
+}
+
+.card{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    transition:transform 0.4s, box-shadow 0.4s;
+    animation:fadeUp 1s ease;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 12px 25px rgba(0,212,255,0.4);
+}
+
+.card h2{
+    color:#00d4ff;
+    margin-bottom:10px;
+}
+
+/* CONTACTO */
+.contacto{
+    padding:40px;
+    text-align:center;
+}
+
+form{
+    max-width:500px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input, textarea{
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+}
+
+button{
+    padding:12px;
+    background:#00d4ff;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0099cc;
+}
+
+.whatsapp{
+    display:inline-block;
+    margin-top:20px;
+    background:#25D366;
+    padding:12px 20px;
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.whatsapp:hover{
+    background:#1ebc59;
+}
+
+/* ANIMACIONES */
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .nav-links{
+        display:none;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .container{
+        padding:20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h1>Jorge Mecánico</h1>
+    <div class="nav-links">
+        <a href="#perfil">Perfil</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#mision">Misión</a>
+        <a href="#vision">Visión</a>
+        <a href="#contacto">Contacto</a>
+    </div>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</nav>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <a href="#perfil" onclick="toggleMenu()">Perfil</a>
+    <a href="#experiencia" onclick="toggleMenu()">Experiencia</a>
+    <a href="#mision" onclick="toggleMenu()">Misión</a>
+    <a href="#vision" onclick="toggleMenu()">Visión</a>
+    <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Jorge Luis López Sánchez</h1>
+    <h2>Mecánico Profesional</h2>
+    <img src="yo quiero ser mecanico.webp" alt="Mecánico">
+</section>
+
+<!-- INFORMACION -->
+<section class="container">
+    <div class="card" id="perfil">
+        <h2>Perfil Personal</h2>
+        <p>Soy un mecánico apasionado por la reparación y mantenimiento de vehículos, comprometido con brindar un servicio de calidad, eficiente y confiable.</p>
+    </div>
+
+    <div class="card" id="experiencia">
+        <h2>Experiencia Laboral</h2>
+        <p>Cuento con experiencia en diagnóstico, reparación de motores, mantenimiento preventivo y correctivo de automóviles y motocicletas.</p>
+    </div>
+
+    <div class="card" id="mision">
+        <h2>Misión</h2>
+        <p>Ofrecer soluciones mecánicas rápidas, seguras y efectivas para garantizar el buen funcionamiento de cada vehículo.</p>
+    </div>
+
+    <div class="card" id="vision">
+        <h2>Visión</h2>
+        <p>Ser reconocido como uno de los mejores mecánicos de la región por mi honestidad, calidad y dedicación.</p>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+    <h2>Contacto</h2>
+    <form>
+        <input type="text" placeholder="Tu nombre" required>
+        <input type="email" placeholder="Tu correo" required>
+        <textarea rows="5" placeholder="Tu mensaje"></textarea>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <a class="whatsapp" href="https://wa.me/50259459010" target="_blank">
+        Escríbeme por WhatsApp
+</section>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
